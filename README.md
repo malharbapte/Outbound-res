@@ -3,7 +3,7 @@
 A design prototype for the Outbound RVs homepage. Single self-contained HTML file,
 no build step and no dependencies beyond Poppins from Google Fonts.
 
-**Live:** https://<username>.github.io/Obrvs/
+**Live:** https://malharbapte.github.io/Outbound-res/
 
 ## Structure
 
