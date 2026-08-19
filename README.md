@@ -20,7 +20,7 @@ no build step and no dependencies beyond Poppins from Google Fonts.
   values pending correct specifications.
 - Reviews are Wonderland RV's published testimonials, standing in until Outbound's
   own are supplied.
-- Headings would be set in Aviano Sans. Poppins is standing in throughout.
+- Headings are set in Aviano Sans (loaded locally from `fonts/`). Body copy is Poppins throughout.
 
 ## Notes
 
