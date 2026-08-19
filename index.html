@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<title>Outbound RVs — Wonderland RV caravans, Campbellfield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#F4F1EA; --paper:#FFFFFF; --graphite:#0B0A07; --field:#141210;
+  --olive:#8B9B4D; --olive-600:#6B7A32; --olive-700:#54622A;
+  --grey:#7A736A; --grey-line:rgba(11,10,7,.13); --grey-line-d:rgba(244,241,234,.14);
+  --rose:#D5ACA9; --rose-deep:#8E6673; --blue:#284B63; --orange:#EE964B;
+  --body:#3A342B;
+  --max:1240px; --pad:clamp(20px,5vw,64px);
+
+  /* semantic tokens — these are what the page actually reads from */
+  --page:#FFFFFF; --page-alt:#F4F1EA; --card:#FFFFFF;
+  --ink:#0B0A07; --ink-2:#3A342B; --ink-dim:#7A736A;
+  --line:rgba(11,10,7,.13); --line-strong:rgba(11,10,7,.30);
+  --header-bg:rgba(255,255,255,.94);
+  --band:#0B0A07; --band-ink:#F4F1EA; --band-dim:#A9A297;
+  --info:#284B63;   /* weights / technical information */
+  --icon:#6B7A32;   /* icon strokes on the page ground */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+
+/* brand device — slanted block, 22deg */
+.slant{clip-path:polygon(0 0,100% 0,calc(100% - var(--cut,12px)) 100%,0 100%)}
+.mark{width:54px;height:26px;background:var(--olive);--cut:11px;flex:none}
+.mark.rose{background:var(--rose)}
+/* sub-heading sits beside the mark, not under it */
+.marked{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.marked .eyebrow{margin:0}
+
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+h1,h2,h3{font-weight:500;letter-spacing:.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(31px,5vw,58px);line-height:1.06}
+h2{font-size:clamp(23px,3.1vw,37px);line-height:1.14}
+h3{font-size:clamp(16px,1.65vw,20px);line-height:1.28}
+p{margin:0 0 1em}
+.lede{font-size:clamp(15px,1.35vw,18px);line-height:1.65;color:var(--ink-2);max-width:60ch}
+.small{font-size:13px;color:var(--ink-dim);line-height:1.6}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+.btn{display:inline-block;border:1px solid var(--olive-600);background:var(--olive-600);color:#fff;
+  padding:15px 30px;font:inherit;font-size:14.5px;font-weight:500;letter-spacing:.03em;
+  border-radius:0;cursor:pointer;white-space:nowrap;transition:background .14s,color .14s}
+.btn:hover{background:var(--card);color:var(--olive-600)}
+.btn:active{background:var(--olive-700);border-color:var(--olive-700);color:#fff}
+.btn:focus-visible{outline:2px solid var(--graphite);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn.on-dark{border-color:var(--olive);background:var(--olive);color:var(--graphite)}
+.btn.on-dark:hover{background:transparent;color:var(--olive)}
+
+header{position:sticky;top:0;z-index:60;background:var(--header-bg);
+  backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;justify-content:flex-start;gap:28px;height:auto;
+  padding-block:clamp(22px,2.2vw,27px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.09em;font-size:15px;
+  margin-right:auto}
+.logo img{height:51px;width:auto}
+.logo .mark{width:30px;height:15px;--cut:6px}
+nav{display:flex;gap:32px;margin-left:auto;color:var(--ink)}
+nav a{padding:6px 0;border-bottom:1px solid transparent;
+  font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase}
+nav a:hover{border-bottom-color:var(--olive)}
+.hdr-cta{display:flex;align-items:center;gap:18px}
+.tel{font-size:14px;font-weight:500;white-space:nowrap}
+.hdr .btn{padding:12px 22px;font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:960px){nav{display:none}.hdr .btn{display:none}}
+
+/* hero */
+.hero{position:relative;background:var(--graphite);color:var(--bone);overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(98deg,rgba(11,10,7,.90) 0%,rgba(11,10,7,.80) 28%,rgba(11,10,7,.44) 56%,rgba(11,10,7,.04) 84%,rgba(11,10,7,0) 100%)}
+.award-banner{position:absolute;right:clamp(20px,5vw,64px);bottom:clamp(24px,4vw,48px);
+  z-index:3;width:clamp(110px,13vw,168px);height:auto}
+.hero-inner{position:relative;padding:clamp(76px,11vw,150px) 0 clamp(56px,8vw,104px)}
+.hero h1{max-width:none;color:var(--bone);text-wrap:initial}
+/* forced two-line headline: one clause per line */
+.hero-h1 span{display:block}
+/* hold each clause on a single line wherever it fits; below this it wraps rather than overflows */
+@media(min-width:721px){ .hero-h1 span{white-space:nowrap} }
+.hero .lede{color:#B4ADA2;margin-top:26px;max-width:50ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:34px;margin-top:56px;padding-top:26px;
+  border-top:1px solid var(--grey-line-d);font-size:12.5px;color:#8A857C}
+.hero-meta b{display:block;color:var(--bone);font-weight:500;font-size:15px;margin-bottom:3px}
+.img-tag{position:absolute;left:0;bottom:0;z-index:2;background:var(--olive);color:var(--graphite);
+  font-size:11px;letter-spacing:.14em;padding:8px 28px 8px 15px;--cut:12px}
+
+section{padding:clamp(64px,8vw,116px) 0}
+
+/* exclusive dealership */
+.partner-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(32px,5vw,72px);
+  align-items:center}
+/* the supplied Wonderland mark is white on transparent; this renders it solid black
+   for the light ground. Swap in a black asset here if one exists. */
+.partner-logo img{width:clamp(150px,17vw,215px);height:auto;filter:brightness(0);opacity:.88;
+  transform-origin:left center;transition:transform .55s var(--ease),opacity .3s ease}
+.partner-logo img:hover{transform:scale(1.15);opacity:1}
+@media(max-width:820px){
+  .partner-grid{grid-template-columns:1fr;gap:34px}
+  .partner-logo{padding-top:4px}
+}
+.shared-vision{font-size:clamp(15px,1.75vw,21px);line-height:1.62;color:var(--ink-2);
+  max-width:66ch;margin:0}
+/* set line breaks by hand; each clause holds together above the mobile breakpoint */
+.shared-vision span{display:block}
+@media(min-width:721px){ .shared-vision span{white-space:nowrap} }
+
+/* full-bleed film — sits inside the dealership section, edge to edge.
+   21:9 is held at every width, including mobile. */
+.film{position:relative;width:100%;aspect-ratio:21/9;overflow:hidden;
+  background:var(--field);margin-top:clamp(38px,5vw,66px)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion: reduce){
+  .film video{display:none}
+  .film{background:var(--field) url("images/van-dust-poster.jpg") center/cover no-repeat}
+}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:42px}
+
+/* stock */
+.viewtoggle{display:flex;border:1px solid var(--line)}
+.viewtoggle button{border:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.08em;
+  padding:9px 16px;color:var(--ink-dim);cursor:pointer}
+.viewtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.sec-tools{display:flex;align-items:center;gap:14px}
+.railnav{display:flex;gap:8px}
+.railnav button{width:40px;height:40px;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:1px solid var(--line);border-radius:0;color:var(--ink);
+  transition:border-color .2s ease,opacity .2s ease}
+.railnav button:hover:not(:disabled){border-color:var(--ink)}
+.railnav button:disabled{opacity:.3;cursor:default}
+.railnav svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;gap:clamp(28px,3vw,46px)}
+
+/* LARGE view is a horizontal rail that runs past the page margin, so more
+   vans are in view at once.
+   The inset on both sides is the same value as the gap between cards, so the
+   rail is bounded by one consistent rhythm. On a scroll container the trailing
+   padding only becomes visible once you reach the end of the list. */
+.grid.large{--rail-gap:clamp(28px,3.1vw,45px);
+  display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:visible;
+  gap:var(--rail-gap);
+  scroll-snap-type:x proximity;scroll-behavior:smooth;
+  padding-block:12px 22px;margin-block:-12px 0;
+  padding-inline:var(--rail-gap);
+  scroll-padding-inline:var(--rail-gap);
+  scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.grid.large::-webkit-scrollbar{height:4px}
+.grid.large::-webkit-scrollbar-thumb{background:var(--line-strong)}
+.grid.large::-webkit-scrollbar-track{background:transparent}
+.grid.large > .van{flex:0 0 clamp(292px,26vw,384px);scroll-snap-align:start}
+
+/* COMPACT stays a wrapping grid inside the normal measure */
+.grid.compact{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:24px;
+  max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+/* --- easing used throughout the enlarge interaction --- */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+
+.van-img{position:relative;aspect-ratio:16/10;background:var(--field);overflow:hidden;
+  cursor:zoom-in;transition:transform .5s var(--ease)}
+.van-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+/* the image block floats up and the photo eases in slightly */
+.van:hover .van-img{transform:translateY(-8px)}
+.van:hover .van-img img{transform:scale(1.04)}
+
+/* enlarge control — hidden until hover */
+.zoom-btn{position:absolute;top:12px;left:12px;z-index:3;
+  width:40px;height:40px;display:grid;place-items:center;
+  background:rgba(255,255,255,.4);border:0;border-radius:10px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  cursor:zoom-in;opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .34s ease,transform .5s var(--ease),background .2s ease}
+.van:hover .zoom-btn,.zoom-btn:focus-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.zoom-btn:hover{background:rgba(255,255,255,.62)}
+.zoom-btn svg{width:28px;height:28px;stroke:#fff;stroke-width:1.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.grid.compact .zoom-btn{width:34px;height:34px;top:9px;left:9px}
+.grid.compact .zoom-btn svg{width:24px;height:24px}
+
+/* enlarged view */
+.lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .34s ease}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox-scrim{position:absolute;inset:0;background:rgba(11,10,7,.7);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.lightbox figure{position:relative;margin:0;width:80vw;max-width:1500px;
+  transform:scale(.94) translateY(14px);opacity:0;
+  transition:transform .52s var(--ease),opacity .38s ease}
+.lightbox.open figure{transform:scale(1) translateY(0);opacity:1}
+.lightbox img{width:100%;height:auto;max-height:80vh;object-fit:contain;background:var(--field)}
+.lightbox figcaption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-top:16px;color:var(--bone);font-size:12.5px}
+.lightbox figcaption b{font-weight:500}
+.lightbox figcaption span{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#9E988C}
+.lb-close{position:absolute;top:-56px;right:0;width:40px;height:40px;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.4);border:0;border-radius:10px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .2s ease}
+.lb-close:hover{background:rgba(255,255,255,.62)}
+.lb-close svg{width:18px;height:18px;stroke:#fff;stroke-width:1.7;fill:none;stroke-linecap:round}
+@media(max-width:720px){
+  .lightbox figure{width:92vw}
+  .lb-close{top:-50px;width:36px;height:36px}
+  .van:hover .van-img{transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .van-img,.van-img img,.zoom-btn,.lightbox,.lightbox figure{transition-duration:.01ms}
+}
+.grid.compact .van-img{aspect-ratio:16/9}
+.badge{position:absolute;top:12px;right:12px;background:var(--orange);color:#3D2408;
+  font-size:10.5px;letter-spacing:.11em;font-weight:500;padding:6px 12px}
+/* model label: bottom right, 6px below the image */
+.model{margin-top:6px;text-align:right;font-size:11px;letter-spacing:.15em;
+  color:var(--ink-dim);text-transform:uppercase}
+/* fixed title block so price and specs align across every card in a row */
+.van h3{margin-top:14px;min-height:2.56em}
+.grid.compact .van h3{font-size:15px;margin-top:10px;min-height:2.56em}
+.price{font-size:19px;font-weight:500;margin-top:8px}
+.price span{font-size:11px;letter-spacing:.13em;color:var(--ink-dim);margin-left:8px}
+.grid.compact .price{font-size:16px}
+.specs{display:flex;margin:16px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{flex:1;padding:11px 0}
+.specs div+div{border-left:1px solid var(--line);padding-left:14px}
+.specs dt{font-size:10px;letter-spacing:.13em;color:var(--ink-dim);margin:0 0 4px}
+.specs dd{margin:0;font-size:14px;font-weight:500;white-space:nowrap}
+.grid.compact .specs dd{font-size:12.5px}
+.towline{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--info)}
+.towline i{width:8px;height:8px;background:var(--info);flex:none;display:block}
+.grid.compact .towline,.grid.compact .van-desc{display:none}
+.van-desc{font-size:13.5px;color:var(--ink-2);margin-top:14px;max-width:44ch}
+
+/* owner reviews — full bleed band, one at a time */
+.quoteband{background:var(--rose);padding:clamp(52px,7vw,96px) 0}
+.reviews{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.revtrack{display:grid;flex:1;min-width:0}
+.revtrack blockquote{grid-area:1/1;margin:0;max-width:none;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .5s ease,transform .6s var(--ease),visibility 0s .5s}
+.revtrack blockquote.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.quoteband p{font-size:clamp(18px,2.1vw,27px);line-height:1.44;color:#fff;margin:0 0 26px;font-weight:400}
+.quoteband cite{font-style:normal;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#fff}
+.quoteband cite b{font-weight:500}
+
+/* review arrows — light pink, same stroke language as the icons */
+.revnav{flex:none;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:0;padding:0;border-radius:0;
+  transition:opacity .2s ease,transform .35s var(--ease)}
+.revnav svg{width:26px;height:26px;stroke:#F6E6E4;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.revnav:hover svg{stroke:#fff}
+.revnav:hover.prev{transform:translateX(-3px)}
+.revnav:hover.next{transform:translateX(3px)}
+.revnav:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* progress marks read as one continuous slant across the set:
+   first is square on the left, the middle ones lean on both sides,
+   the last squares off on the right. Same 22deg as the brand device. */
+.revdots{display:flex;gap:8px;margin-top:clamp(34px,4vw,52px);--c:4px}
+.revdots i{width:28px;height:10px;display:block;background:rgba(255,255,255,.40);
+  clip-path:polygon(var(--c) 0,100% 0,calc(100% - var(--c)) 100%,0 100%);
+  transition:background .3s ease}
+.revdots i:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--c)) 100%,0 100%)}
+.revdots i:last-child{clip-path:polygon(var(--c) 0,100% 0,100% 100%,0 100%)}
+.revdots i:only-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--c)) 100%,0 100%)}
+.revdots i.is-on{background:#fff}
+@media(max-width:720px){
+  .reviews{gap:12px}
+  .revnav{width:28px;height:28px}
+  .revnav svg{width:22px;height:22px}
+}
+
+/* placeholder blocks for supplied imagery */
+.ph{position:relative;background:var(--field);display:flex;align-items:flex-end;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph span{position:relative;z-index:2;font-size:10.5px;letter-spacing:.14em;color:#7A756B;padding:12px 14px}
+
+/* care icons */
+.care-ico{width:56px;height:56px;color:var(--icon);margin-bottom:20px}
+.care-ico svg{transform-origin:left center;transition:transform .45s var(--ease);
+  pointer-events:none}
+.care-ico svg *{pointer-events:all}              /* stroke and the area it encloses */
+.care-ico svg:hover{transform:scale(1.08)}
+.band-ico{width:52px;height:52px;color:var(--olive);margin-bottom:18px}
+.band-ico svg{width:100%;height:100%;display:block;transform-origin:left center;
+  transition:transform .45s var(--ease);pointer-events:none}
+.band-ico svg *{pointer-events:all}
+.band-ico svg:hover{transform:scale(1.08)}
+.care-ico svg{width:100%;height:100%;display:block}
+
+.band{background:var(--band);color:var(--band-ink)}
+.band .eyebrow{color:var(--band-dim)}
+.band .lede{color:var(--band-dim)}
+
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.care > div{padding:34px 30px 34px 0;border-top:1px solid var(--line)}
+.care h3{margin-bottom:10px}
+.care p{font-size:13.5px;color:var(--ink-2);margin-bottom:14px}
+.care a{font-size:13px;font-weight:500;border-bottom:1px solid var(--olive);padding-bottom:2px}
+
+/* handover collage */
+.handovers{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(2px,.25vw,4px);
+  margin-top:clamp(44px,5vw,66px)}
+.handovers figure{margin:0;aspect-ratio:3/4;overflow:hidden;background:var(--field)}
+.handovers img{width:100%;height:100%;object-fit:cover;
+  transition:transform .7s var(--ease)}
+.handovers figure:hover img{transform:scale(1.05)}
+/* the middle one sits a little lower so the row reads as a set, not a strip */
+.handovers figure:nth-child(even){transform:translateY(clamp(10px,1.6vw,26px))}
+.handover-note{font-size:12px;letter-spacing:.02em;color:var(--ink-dim);
+  margin:clamp(30px,3vw,44px) 0 0}
+@media(max-width:820px){
+  .handovers{grid-template-columns:repeat(3,1fr)}
+  .handovers figure:nth-child(n+4){display:none}
+}
+@media(max-width:520px){
+  .handovers{grid-template-columns:repeat(2,1fr)}
+  .handovers figure:nth-child(n+3){display:none}
+}
+
+.contact-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,80px);align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.ctabox{border:1px solid var(--line);padding:clamp(24px,3vw,36px);background:var(--card)}
+.ctabox .telbig{font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:-.01em;display:block;margin:6px 0 4px}
+.field{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.field input{flex:1 1 200px;border:1px solid var(--line-strong);border-radius:0;padding:14px;
+  font:inherit;font-size:14.5px;background:var(--card);color:var(--ink)}
+.field input:focus{outline:2px solid var(--olive-600);outline-offset:-1px}
+.hours{font-size:13.5px;color:var(--ink-2);line-height:2}
+.hours b{font-weight:500}
+
+footer{background:var(--graphite);color:#8A857C;padding:clamp(48px,6vw,80px) 0 34px;font-size:13px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media(max-width:800px){.f-grid{grid-template-columns:1fr 1fr}}
+footer h4{font-size:11px;letter-spacing:.15em;color:var(--bone);margin:0 0 14px;font-weight:500;text-transform:uppercase}
+footer a:hover{color:var(--bone)}
+footer ul{padding:0;margin:0}
+footer li{list-style:none;margin-bottom:8px}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--grey-line-d);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px}
+.protonote{font-size:11px;color:#5F5A52;margin-top:16px;line-height:1.6;max-width:80ch}
+
+@media (prefers-contrast: more){ .quoteband p,.quoteband cite{color:#3D2A28} }
+
+/* ---------------- mobile ---------------- */
+@media(max-width:720px){
+  :root{--pad:20px}
+  header .tel{font-size:13.5px}
+  .hdr{gap:14px;height:auto;padding-block:19px;justify-content:flex-start}
+  .logo{font-size:13.5px;gap:8px;margin-right:auto}
+  .logo img{height:40px}
+  .logo .mark{width:24px;height:12px;--cut:5px}
+
+  .hero-inner{padding:64px 0 52px}
+  .hero-media img{opacity:1}
+  .hero-media::after{background:linear-gradient(180deg,rgba(11,10,7,.26) 0%,rgba(11,10,7,.60) 36%,rgba(11,10,7,.92) 70%,#0B0A07 100%)}
+  .hero h1{max-width:none}
+  .hero .lede{margin-top:20px}
+  .hero-actions{margin-top:30px;gap:10px}
+  .hero-actions .btn{flex:1 1 100%;text-align:center}
+  .hero-meta{gap:20px;margin-top:38px;padding-top:20px;flex-direction:column}
+  .img-tag{display:none}
+
+  section{padding:56px 0}
+  .sec-head{margin-bottom:28px;align-items:flex-start}
+  .marked{gap:12px;margin-bottom:16px}
+  .mark{width:44px;height:21px;--cut:9px}
+
+  /* stock: one card at a time, compare view stays two-up */
+  .grid.large > .van{flex-basis:78vw}
+  .grid.large{--rail-gap:25px}
+  .grid.compact{grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid.compact .specs div+div{padding-left:8px}
+  .grid.compact .specs dd{font-size:11px}
+  .grid.compact .badge{font-size:8.5px;padding:5px 8px}
+  .van-desc{max-width:none}
+  .viewtoggle button{padding:9px 14px;font-size:11px}
+
+  .quoteband{padding:52px 0}
+  .quoteband p{font-size:20px;line-height:1.42;margin-bottom:20px}
+
+  .care > div{padding:26px 0;border-top:1px solid var(--line)}
+  .care-ico{width:44px;height:44px;margin-bottom:14px}
+
+  .ph{aspect-ratio:4/3 !important}
+
+  .ctabox{padding:22px}
+  .field{flex-direction:column}
+  .field input,.field .btn{width:100%}
+  .field .btn{text-align:center}
+
+  .f-grid{grid-template-columns:1fr;gap:32px}
+  .f-bottom{flex-direction:column;gap:8px}
+}
+
+@media(max-width:400px){
+  .grid.compact{grid-template-columns:1fr}
+  h1{font-size:29px}
+}
+
+/* ============================================================
+   OPTIONAL — scroll reveal.
+   Elements ease up into place as they enter the viewport, in
+   either scroll direction. Delete this block and the matching
+   script at the end of the body to remove it.
+   ============================================================ */
+[data-reveal]{opacity:0;transform:translateY(22px);
+  transition:opacity .7s ease,transform .8s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{opacity:1;transform:none;transition:none}
+}
+
+/* ============================================================
+   OPTIONAL — automatic dark mode.
+   Reads the device setting via prefers-color-scheme and only
+   re-points the semantic tokens above. Delete this whole block
+   to remove the feature; nothing else depends on it.
+   ============================================================ */
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#0B0A07;
+    --page-alt:#141210;
+    --card:#141210;
+    --ink:#EFEAE0;
+    --ink-2:#B7B0A4;
+    --ink-dim:#8A8377;
+    --line:rgba(239,234,224,.14);
+    --line-strong:rgba(239,234,224,.32);
+    --header-bg:rgba(11,10,7,.92);
+    --band:#17150F;
+    --band-ink:#F4F1EA;
+    --band-dim:#A9A297;
+    --field:#1F1C17;
+    --info:#8B9B4D;   /* blue disappears on near-black; light olive carries it */
+    --icon:#8B9B4D;   /* matches the band icons once the ground is dark */
+  }
+  .logo img,.partner-logo img{filter:brightness(0) invert(1);opacity:.94}
+  .btn.on-dark{border-color:var(--olive);background:var(--olive);color:#0B0A07}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr">
+    <a class="logo" href="#top" aria-label="Outbound RVs"><img src="https://www.outboundrvs.com.au/media/15735/logo.png" alt="Outbound RVs"></a>
+    <nav>
+      <a href="#stock">For sale</a>
+      <a href="#care">Customer care</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1 — INSPIRE THE TRAVEL -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-media" aria-hidden="true">
+    <img src="images/hero.jpg" alt="" fetchpriority="high">
+  </div>
+  <!-- BANNER TO SUPPLY: Caravan of the Year. Drop the image in here. -->
+  <!-- <img class="award-banner" src="images/coty-banner.png" alt="Caravan of the Year 2026"> -->
+  <span class="img-tag slant">WONDERLAND XTR · TASMANIA</span>
+  <div class="wrap hero-inner">
+    <span class="mark slant" aria-hidden="true" style="display:block;margin-bottom:26px"></span>
+    <h1 class="hero-h1"><span>Explore breathtaking landscapes,</span> <span>in a caravan built to reach&nbsp;them.</span></h1>
+    <p class="lede">Wonderland RV caravans, made in Australia for Australian roads. We are the exclusive Wonderland dealership in Victoria, and every van on our floor is ready to leave&nbsp;now.</p>
+    <div class="hero-actions">
+      <a class="btn on-dark" href="#stock">See what's on the floor</a>
+      <a class="btn ghost" href="#contact" style="color:var(--bone);border-color:rgba(244,241,234,.35)">Talk to us</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>8 vans</b>available now, not in six&nbsp;months</div>
+      <div><b>Campbellfield</b>Mon–Fri 9–5, Sat by&nbsp;appointment</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1b — THE WONDERLAND RELATIONSHIP -->
+<section id="partner" style="background:var(--page-alt)">
+  <div class="wrap">
+    <div class="marked"><span class="mark slant" aria-hidden="true"></span><p class="eyebrow">Victorian dealership</p></div>
+
+    <div class="partner-grid">
+      <div>
+        <h2>Wonderland RV's Exclusive&nbsp;Dealership</h2>
+      </div>
+      <div class="partner-logo">
+        <p class="eyebrow" style="margin-bottom:18px">Proudly partnered with</p>
+        <img src="https://www.outboundrvs.com.au/media/15770/wonderlandrv-logo.png" alt="Wonderland RV">
+      </div>
+    </div>
+
+    <hr class="rule" style="margin:clamp(30px,4vw,44px) 0 26px">
+    <p class="shared-vision">
+      <span>We are committed to the same vision Wonderland RV was built on:</span>
+      <span>inspiring people to embark on remarkable journeys across this</span>
+      <span>vast and magnificent&nbsp;country.</span>
+    </p>
+  </div>
+
+  <div class="film">
+    <video poster="images/van-dust-poster.jpg" autoplay muted loop playsinline
+           preload="metadata" disablepictureinpicture
+           aria-label="A Wonderland caravan on a coastal dirt road">
+      <source src="video/van-dust.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- 2 — THE VANS -->
+<section id="stock">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="marked"><span class="mark slant" aria-hidden="true"></span><p class="eyebrow">Stock vans</p></div>
+        <h2>Every one of these is ready to&nbsp;go</h2>
+      </div>
+      <div class="sec-tools">
+        <div class="railnav" id="railnav">
+          <button id="railPrev" type="button" aria-label="Previous caravans">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button id="railNext" type="button" aria-label="More caravans">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="viewtoggle" role="group" aria-label="Change how stock is displayed">
+          <button id="vLarge" aria-pressed="true">LARGE</button>
+          <button id="vCompact" aria-pressed="false">COMPACT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid large" id="grid">
+
+      <article class="van">
+        <div class="van-img">
+          <button class="zoom-btn" type="button" aria-label="Enlarge photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5 14 10M4.5 19.5 10 14"/></svg></button>
+          <img src="https://jealstorage.blob.core.windows.net/easycarsblobcontainer/383/stockphoto/17883348.jpg?sv=2023-11-03&se=2027-01-04T12%3A38%3A04Z&sr=b&sp=r&sig=w3YKSndBC4oA5Bp2aA71htE%2Fo6ke8o5rv4icKUTLYMs%3D" alt="Wonderland XTR 2100Q2F-2">
+          <span class="badge">2024 · CLEARANCE</span>
+        </div>
+        <p class="model">XTR · Flagship</p>
+        <h3>Wonderland XTR 2100Q2F-2</h3>
+        <div class="price">$164,999<span>DRIVE AWAY</span></div>
+        <dl class="specs">
+          <div><dt>TARE</dt><dd>2,870 kg</dd></div>
+          <div><dt>ATM</dt><dd>3,500 kg</dd></div>
+          <div><dt>PAYLOAD</dt><dd>630 kg</dd></div>
+        </dl>
+        <div class="towline"><i aria-hidden="true"></i>Check these weights against your&nbsp;vehicle</div>
+        <p class="van-desc">Extreme off-road. Built for the tracks most vans turn back from, with the power to stay out&nbsp;there.</p>
+      </article>
+
+      <article class="van">
+        <div class="van-img">
+          <button class="zoom-btn" type="button" aria-label="Enlarge photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5 14 10M4.5 19.5 10 14"/></svg></button>
+          <img src="https://jealstorage.blob.core.windows.net/easycarsblobcontainer/383/stockphoto/17891832.jpg?sv=2023-11-03&se=2027-01-04T12%3A38%3A21Z&sr=b&sp=r&sig=YaHW4nyDxs3GHm%2FD848jutAf21y7XEuFY8tkTfkB8Fg%3D" alt="Wonderland Solara 2 Bunk">
+        </div>
+        <p class="model">Solara · Composite</p>
+        <h3>Wonderland Solara 2 Bunk</h3>
+        <div class="price">$189,999<span>DRIVE AWAY</span></div>
+        <dl class="specs">
+          <div><dt>TARE</dt><dd>3,000 kg</dd></div>
+          <div><dt>ATM</dt><dd>4,000 kg</dd></div>
+          <div><dt>PAYLOAD</dt><dd>1,000 kg</dd></div>
+        </dl>
+        <div class="towline"><i aria-hidden="true"></i>Check these weights against your&nbsp;vehicle</div>
+        <p class="van-desc">2026 Caravan of the Year, Judges Choice. One-piece composite body, built in&nbsp;Melbourne.</p>
+      </article>
+
+      <article class="van">
+        <div class="van-img">
+          <button class="zoom-btn" type="button" aria-label="Enlarge photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5 14 10M4.5 19.5 10 14"/></svg></button>
+          <img src="https://jealstorage.blob.core.windows.net/easycarsblobcontainer/383/stockphoto/17883350.jpg?sv=2023-11-03&se=2027-01-04T12%3A38%3A04Z&sr=b&sp=r&sig=XVjGWB8prcYtZR54V6ikXRfUgkUhuaCOqqcaaWf5wOw%3D" alt="Wonderland Hornet 1907Q1-F-B2">
+        </div>
+        <p class="model">Hornet · Rugged</p>
+        <h3>Wonderland Hornet 1907Q1-F-B2</h3>
+        <div class="price">$169,800<span>DRIVE AWAY</span></div>
+        <dl class="specs">
+          <div><dt>TARE</dt><dd>2,780 kg</dd></div>
+          <div><dt>ATM</dt><dd>3,300 kg</dd></div>
+          <div><dt>PAYLOAD</dt><dd>520 kg</dd></div>
+        </dl>
+        <div class="towline"><i aria-hidden="true"></i>Check these weights against your&nbsp;vehicle</div>
+        <p class="van-desc">Self-sufficient enough for long stretches off grid, without stepping up to XTR&nbsp;money.</p>
+      </article>
+
+      <article class="van">
+        <div class="van-img">
+          <button class="zoom-btn" type="button" aria-label="Enlarge photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5 14 10M4.5 19.5 10 14"/></svg></button>
+          <img src="https://jealstorage.blob.core.windows.net/easycarsblobcontainer/383/stockphoto/17883352.jpg?sv=2023-11-03&se=2027-01-04T12%3A38%3A04Z&sr=b&sp=r&sig=EJ27I%2FGKL0il49rnnI92UkhLD6aYdHpQL6BZ63xVv1I%3D" alt="Wonderland Amaroo 1906 Mid Door Cafe">
+          <span class="badge">2025 · CLEARANCE</span>
+        </div>
+        <p class="model">Amaroo · Classic</p>
+        <h3>Wonderland Amaroo 1906 Mid Door Cafe</h3>
+        <div class="price">$136,999<span>DRIVE AWAY</span></div>
+        <dl class="specs">
+          <div><dt>TARE</dt><dd>2,490 kg</dd></div>
+          <div><dt>ATM</dt><dd>3,100 kg</dd></div>
+          <div><dt>PAYLOAD</dt><dd>610 kg</dd></div>
+        </dl>
+        <div class="towline"><i aria-hidden="true"></i>Check these weights against your&nbsp;vehicle</div>
+        <p class="van-desc">The lightest full off-roader in the range, and the easiest to tow with what most people already&nbsp;own.</p>
+      </article>
+
+      <article class="van">
+        <div class="van-img">
+          <button class="zoom-btn" type="button" aria-label="Enlarge photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5 14 10M4.5 19.5 10 14"/></svg></button>
+          <img src="https://jealstorage.blob.core.windows.net/easycarsblobcontainer/383/stockphoto/17883355.jpg?sv=2023-11-03&se=2027-01-04T12%3A38%3A04Z&sr=b&sp=r&sig=9r9NSCNWhV0h9RoVFunF423DwI%2Bffy3RnDuUyAItokc%3D" alt="Wonderland Amaroo 2107">
+        </div>
+        <p class="model">Amaroo · Classic</p>
+        <h3>Wonderland Amaroo 2107</h3>
+        <div class="price">$154,999<span>DRIVE AWAY</span></div>
+        <dl class="specs">
+          <div><dt>TARE</dt><dd>2,640 kg</dd></div>
+          <div><dt>ATM</dt><dd>3,300 kg</dd></div>
+          <div><dt>PAYLOAD</dt><dd>660 kg</dd></div>
+        </dl>
+        <div class="towline"><i aria-hidden="true"></i>Check these weights against your&nbsp;vehicle</div>
+        <p class="van-desc">Twenty-one foot, family layout, and the payload to carry a fortnight of gear without going&nbsp;over.</p>
+      </article>
+
+      <article class="van">
+        <div class="van-img">
+          <button class="zoom-btn" type="button" aria-label="Enlarge photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5 14 10M4.5 19.5 10 14"/></svg></button>
+          <img src="https://jealstorage.blob.core.windows.net/easycarsblobcontainer/383/stockphoto/17883357.jpg?sv=2023-11-03&se=2027-01-04T12%3A38%3A04Z&sr=b&sp=r&sig=7dIAQN4jiXBbRMBFs9KcppC08Qy2mS5RoF1z8YH0moA%3D" alt="Wonderland XTR">
+        </div>
+        <p class="model">XTR · Flagship</p>
+        <h3>Wonderland XTR</h3>
+        <div class="price">$211,562<span>DRIVE AWAY</span></div>
+        <dl class="specs">
+          <div><dt>TARE</dt><dd>3,040 kg</dd></div>
+          <div><dt>ATM</dt><dd>3,800 kg</dd></div>
+          <div><dt>PAYLOAD</dt><dd>760 kg</dd></div>
+        </dl>
+        <div class="towline"><i aria-hidden="true"></i>Check these weights against your&nbsp;vehicle</div>
+        <p class="van-desc">The top of the range, specced without compromise. Everything is standard; there is no options list to&nbsp;decode.</p>
+      </article>
+
+  </div>
+
+  <div class="wrap">
+    <p style="margin-top:46px"><a class="btn ghost" href="#">View all 8 caravans</a></p>
+  </div>
+</section>
+
+<!-- 3 — HOW WE SELL -->
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="marked"><span class="mark slant" aria-hidden="true"></span><p class="eyebrow">How we sell</p></div>
+    <h2 style="max-width:19ch;color:var(--band-ink)">We will tell you what your car can actually&nbsp;tow</h2>
+    <p class="lede" style="margin-top:24px">Even when the answer costs us the sale. Weights are the thing that stops most caravan purchases going well, and we would rather have that conversation before you buy than&nbsp;after.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:56px">
+      <div style="padding:30px 30px 30px 0;border-top:1px solid var(--grey-line-d)">
+        <div class="band-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></div>
+        <h3 style="color:var(--band-ink);margin-bottom:10px">Guidance</h3>
+        <p class="small" style="color:var(--band-dim)">We recommend the van that suits you, not the one that suits us. No standard pitch, no unit&nbsp;targets.</p>
+      </div>
+      <div style="padding:30px 30px 30px 0;border-top:1px solid var(--grey-line-d)">
+        <div class="band-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="8.4" width="20.8" height="7.2" rx="2.2" transform="rotate(-45 12 12)"/><path d="M9.6 9.1 11 10.5M12 6.7l1.4 1.4M14.4 4.3l1.4 1.4"/></svg></div>
+        <h3 style="color:var(--band-ink);margin-bottom:10px">Craftsmanship</h3>
+        <p class="small" style="color:var(--band-dim)">Built beyond what the spec requires, because the outback does not check the&nbsp;spec.</p>
+      </div>
+      <div style="padding:30px 30px 30px 0;border-top:1px solid var(--grey-line-d)">
+        <div class="band-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="12" r="8.6"/><circle cx="14.8" cy="12" r="8.6"/></svg></div>
+        <h3 style="color:var(--band-ink);margin-bottom:10px">Partnership</h3>
+        <p class="small" style="color:var(--band-dim)">Weekly photos while your van is built, and a call a week after handover. It does not end at the&nbsp;keys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — OWNER -->
+<section class="quoteband">
+  <!-- Reviews below are taken from Wonderland RV's published testimonials, standing in
+       until Outbound's own are supplied. Add or remove <blockquote> blocks freely —
+       the arrows and progress marks read the count from the DOM. -->
+  <div class="wrap reviews">
+    <button class="revnav prev" id="revPrev" type="button" aria-label="Previous review">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="revtrack" id="revtrack" aria-live="polite">
+      <blockquote class="is-on">
+        <p>“Love our van. Had it two years now. So many companies said ‘nope, can't change it, this is how it is.' A great team to deal&nbsp;with.”</p>
+        <cite><b>STEPHEN WALL</b> · WONDERLAND OWNER</cite>
+      </blockquote>
+      <blockquote>
+        <p>“100 out of 10 for service. After sales service is like nothing I have ever&nbsp;experienced.”</p>
+        <cite><b>JOHN MILNE</b> · WONDERLAND OWNER</cite>
+      </blockquote>
+      <blockquote>
+        <p>“Fantastic customer service. You are not just a number&nbsp;here.”</p>
+        <cite><b>BRENT LEONARD</b> · WONDERLAND OWNER</cite>
+      </blockquote>
+      <blockquote>
+        <p>“Great team to deal with, very accommodating and&nbsp;helpful.”</p>
+        <cite><b>BABETTE TUTTON</b> · WONDERLAND OWNER</cite>
+      </blockquote>
+    </div>
+
+    <button class="revnav next" id="revNext" type="button" aria-label="Next review">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- 5 — CUSTOMER CARE -->
+<section id="care">
+  <div class="wrap">
+    <div class="marked"><span class="mark slant" aria-hidden="true"></span><p class="eyebrow">Customer care</p></div>
+    <h2 style="max-width:21ch">The part that starts after you drive&nbsp;away</h2>
+
+    <div class="care" style="margin-top:46px">
+      <div>
+        <div class="care-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="6" width="19.6" height="12.4" rx="3.4"/><circle cx="12" cy="12.2" r="2.9"/><path d="M6 12.2h.01M18 12.2h.01"/></svg></div>
+        <h3>Finance</h3>
+        <p>Customised finance through advisors who work with caravan buyers every&nbsp;day.</p>
+        <a href="#">Talk about finance</a>
+      </div>
+      <div>
+        <div class="care-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 5.6a4.7 4.7 0 0 0-6.2 6.05l-4.9 4.9a1.6 1.6 0 0 0 0 2.25l.9.9a1.6 1.6 0 0 0 2.25 0l4.9-4.9a4.7 4.7 0 0 0 6.05-6.2l-2.5 2.5a1.3 1.3 0 0 1-1.2.35l-1.35-.3a1.3 1.3 0 0 1-1-1l-.3-1.35a1.3 1.3 0 0 1 .35-1.2z"/></svg></div>
+        <h3>Service</h3>
+        <p>Scheduled servicing at 1,000km and 10,000km, then annually. Booked in&nbsp;minutes.</p>
+        <a href="#">Book a service</a>
+      </div>
+      <div>
+        <div class="care-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.9a2 2 0 0 0-.78.16L5.9 5.3a2 2 0 0 0-1.3 1.87v4.2c0 4.3 3 8.3 7 9.6a2 2 0 0 0 .8 0c4-1.3 7-5.3 7-9.6v-4.2a2 2 0 0 0-1.3-1.87l-5.32-2.24A2 2 0 0 0 12 2.9Z"/><path d="m9.1 11.9 2.2 2.2 3.9-4.1"/></svg></div>
+        <h3>Warranty</h3>
+        <p>Three year factory-backed warranty, handled here rather than sent&nbsp;elsewhere.</p>
+        <a href="#">Make a claim</a>
+      </div>
+    </div>
+
+    <div class="handovers">
+      <figure><img src="images/handovers/h1.jpg" alt="Owners collecting their Wonderland Hornet at Outbound RVs" loading="lazy"></figure>
+      <figure><img src="images/handovers/h2.jpg" alt="A family collecting their Wonderland Hornet at Outbound RVs" loading="lazy"></figure>
+      <figure><img src="images/handovers/h3.jpg" alt="Owners collecting their Wonderland Solara at Outbound RVs" loading="lazy"></figure>
+      <figure><img src="images/handovers/h4.jpg" alt="A family with their new Wonderland caravan at Outbound RVs" loading="lazy"></figure>
+      <figure><img src="images/handovers/h5.jpg" alt="A family collecting their Wonderland Hornet at Outbound RVs" loading="lazy"></figure>
+    </div>
+    <p class="handover-note">Handover day. Every one of these vans left our floor in Campbellfield.</p>
+  </div>
+</section>
+
+<!-- 6 — CONTACT -->
+<section id="contact" style="background:var(--page-alt)">
+  <div class="wrap">
+    <div class="marked"><span class="mark slant" aria-hidden="true"></span><p class="eyebrow">Get in touch</p></div>
+    <h2 style="max-width:21ch">We'd love to show you&nbsp;around</h2>
+    <p class="lede" style="margin-top:18px">The showroom is in Campbellfield. No appointment needed on a&nbsp;weekday.</p>
+
+    <div class="ph" style="aspect-ratio:21/8;margin-top:34px">
+      <img src="images/showroom.jpg" alt="The Outbound RVs showroom at Unit 58B Lara Way, Campbellfield" loading="lazy">
+    </div>
+
+    <div class="contact-grid" style="margin-top:46px">
+      <div class="ctabox">
+        <div id="ctaOpen">
+          <p class="small" style="margin:0">Reach out to us on</p>
+          <a class="telbig" href="tel:0399586708">03 9958 6708</a>
+          <p class="small" id="openLine" style="margin:0">We're open now until&nbsp;5pm.</p>
+        </div>
+        <div id="ctaClosed" hidden>
+          <p class="small" style="margin:0">Leave your number and we'll call you&nbsp;back</p>
+          <div class="field">
+            <input type="tel" placeholder="04XX XXX XXX" aria-label="Your phone number">
+            <button class="btn" type="button">Call me</button>
+          </div>
+          <p class="small" id="closedLine" style="margin:14px 0 0"></p>
+        </div>
+        <hr class="rule" style="margin:24px 0">
+        <p class="small" style="margin:0">Prefer to type? <a href="#" style="border-bottom:1px solid var(--olive);padding-bottom:1px">Send an enquiry</a> and we'll come back to&nbsp;you.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size:15px;margin-bottom:12px">Unit 58B Lara Way<br>Campbellfield VIC&nbsp;3061</h3>
+        <p class="hours" style="margin:18px 0 0">
+          <b>Monday to Friday</b> 9:00am – 5:00pm<br>
+          <b>Saturday</b> By appointment<br>
+          <b>Sunday</b> Closed
+        </p>
+        <p style="margin-top:26px"><a class="btn ghost" href="https://maps.app.goo.gl/9Ty1RsjTmtA8RR9E7">Find us</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#top" style="color:var(--bone)"><span class="mark slant" aria-hidden="true"></span>OUTBOUND<span style="color:#5F5A52;font-weight:400">RVs</span></a>
+        <p style="margin-top:18px;max-width:34ch">The exclusive Wonderland RV dealership in Victoria. Australian-made caravans, sold by people who travel in&nbsp;them.</p>
+        <p style="margin-top:18px"><a href="tel:0399586708">03 9958 6708</a><br><a href="mailto:sales@outboundrvs.com.au">sales@outboundrvs.com.au</a></p>
+      </div>
+      <div>
+        <h4>Caravans</h4>
+        <ul>
+          <li><a href="#stock">New in stock</a></li>
+          <li><a href="#">Pre-loved</a></li>
+          <li><a href="#">Watchlist</a></li>
+          <li><a href="#">Made to order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer care</h4>
+        <ul>
+          <li><a href="#care">Finance</a></li>
+          <li><a href="#care">Service</a></li>
+          <li><a href="#care">Warranty</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Outbound RVs · ABN 12 365 307 622 · LMCT 90980</span>
+      <span>Privacy · Terms of use</span>
+    </div>
+    <p class="protonote">Design prototype. Headings would be set in Aviano Sans; Poppins is standing in throughout. Photography is pulled live from the current Outbound RVs stock listings — only the Solara card shows its own van, the rest are stand-ins from the same shoot. Solara weights are real; the remaining Tare, ATM and payload figures are sample values pending correct specifications.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged caravan photo" hidden>
+  <div class="lightbox-scrim" data-close></div>
+  <figure>
+    <button class="lb-close" type="button" data-close aria-label="Close enlarged photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img id="lbImg" src="" alt="">
+    <figcaption><b id="lbTitle"></b><span id="lbModel"></span></figcaption>
+  </figure>
+</div>
+
+<script>
+var grid=document.getElementById("grid"),
+    bL=document.getElementById("vLarge"), bC=document.getElementById("vCompact");
+function setView(v){
+  grid.className="grid "+v;
+  bL.setAttribute("aria-pressed", v==="large");
+  bC.setAttribute("aria-pressed", v==="compact");
+  try{ localStorage.setItem("obrv-view", v); }catch(e){}
+  if(typeof railState === "function") railState();
+}
+var railnav=document.getElementById("railnav"),
+    rPrev=document.getElementById("railPrev"), rNext=document.getElementById("railNext");
+function step(){
+  var c=grid.querySelector(".van");
+  if(!c) return 340;
+  var gap=parseFloat(getComputedStyle(grid).columnGap) || 0;
+  return c.offsetWidth + gap;
+}
+function railState(){
+  var large = grid.classList.contains("large");
+  railnav.style.display = large ? "flex" : "none";
+  if(!large) return;
+  var max = grid.scrollWidth - grid.clientWidth - 1;
+  rPrev.disabled = grid.scrollLeft <= 0;
+  rNext.disabled = grid.scrollLeft >= max;
+}
+rPrev.onclick=function(){ grid.scrollBy({left:-step(),behavior:"smooth"}); };
+rNext.onclick=function(){ grid.scrollBy({left: step(),behavior:"smooth"}); };
+grid.addEventListener("scroll", railState, {passive:true});
+window.addEventListener("resize", railState);
+bL.onclick=function(){setView("large")};
+bC.onclick=function(){setView("compact")};
+try{ var saved=localStorage.getItem("obrv-view"); if(saved) setView(saved); }catch(e){}
+railState();
+
+/* ---- enlarge van photos ----
+   Hover reveals the control and floats the image; the enlarge button opens it.
+   Clicking the photo itself works too, so touch users are not left without a route in. */
+(function(){
+  var lb=document.getElementById("lb"), img=document.getElementById("lbImg"),
+      t=document.getElementById("lbTitle"), m=document.getElementById("lbModel"),
+      lastFocus=null;
+
+  function open(card){
+    var src=card.querySelector("img"); if(!src) return;
+    var van=card.closest(".van");
+    lastFocus=document.activeElement;
+    img.src=src.currentSrc||src.src; img.alt=src.alt||"";
+    t.textContent = van.querySelector("h3").textContent;
+    m.textContent = van.querySelector(".model").textContent;
+    lb.hidden=false;
+    requestAnimationFrame(function(){
+      lb.classList.add("open");
+      lb.querySelector(".lb-close").focus();
+    });
+    document.body.style.overflow="hidden";
+  }
+  function close(){
+    lb.classList.remove("open");
+    document.body.style.overflow="";
+    if(lastFocus) lastFocus.focus();
+    setTimeout(function(){ if(!lb.classList.contains("open")) lb.hidden=true; }, 380);
+  }
+
+  document.querySelectorAll(".van-img").forEach(function(card){
+    var btn=card.querySelector(".zoom-btn");
+    if(btn) btn.addEventListener("click", function(e){ e.stopPropagation(); open(card); });
+    card.addEventListener("click", function(){ open(card); });
+  });
+
+  lb.addEventListener("click", function(e){ if(e.target.closest("[data-close]")) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && lb.classList.contains("open")) close(); });
+})();
+
+(function(){
+  var now=new Date(), d=now.getDay(), h=now.getHours();
+  var open = d>=1 && d<=5 && h>=9 && h<17;
+  document.getElementById("ctaOpen").hidden = !open;
+  document.getElementById("ctaClosed").hidden = open;
+  if(!open){
+    var when;
+    if(d===0) when="tomorrow";
+    else if(d===6) when="Monday";
+    else if(h>=17) when=(d===5)?"Monday":"tomorrow";
+    else when="at 9am";
+    document.getElementById("closedLine").innerHTML =
+      "We're closed right now, back " + when + ". We'll get back to you, usually within a&nbsp;day.";
+  }
+})();
+/* ---- reviews: one at a time, wrapping at both ends ---- */
+(function(){
+  var track=document.getElementById("revtrack");
+  if(!track) return;
+  var slides=Array.prototype.slice.call(track.children), i=0;
+  var wrapEl=track.parentNode;
+
+  var dots=document.createElement("div");
+  dots.className="revdots";
+  slides.forEach(function(){ dots.appendChild(document.createElement("i")); });
+  track.appendChild(dots);
+  dots.style.gridArea="2/1";
+
+  var DWELL = 6000, timer = null;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function play(){ stop(); if(!still && slides.length>1) timer=setInterval(function(){ show(i+1); }, DWELL); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+
+  function show(n){
+    i=(n+slides.length)%slides.length;           // wraps both ways
+    slides.forEach(function(el,x){ el.classList.toggle("is-on", x===i); });
+    Array.prototype.forEach.call(dots.children,function(d,x){ d.classList.toggle("is-on", x===i); });
+  }
+  /* any manual move restarts the clock, so a slide never cuts away
+     a moment after someone chose it */
+  function go(n){ show(n); play(); }
+
+  document.getElementById("revPrev").onclick=function(){ go(i-1); };
+  document.getElementById("revNext").onclick=function(){ go(i+1); };
+  wrapEl.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft") go(i-1);
+    if(e.key==="ArrowRight") go(i+1);
+  });
+
+  /* hold while someone is reading or tabbing through */
+  wrapEl.addEventListener("mouseenter", stop);
+  wrapEl.addEventListener("mouseleave", play);
+  wrapEl.addEventListener("focusin", stop);
+  wrapEl.addEventListener("focusout", play);
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden) stop(); else play();
+  });
+
+  show(0); play();
+})();
+
+/* ---- OPTIONAL: scroll reveal ----
+   Delete this block and the matching [data-reveal] styles to remove the feature. */
+(function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var groups = [
+    ".marked", ".hero h1", ".hero .lede", ".hero-actions", ".hero-meta",
+    ".partner-grid > *", ".shared-vision", ".sec-head > div", ".viewtoggle",
+    ".band h2", ".band .lede", ".band-ico", ".band h3", ".band .small",
+    ".care > div", ".ph", ".ctabox", "#contact h2",
+    "#contact .lede", "#contact .contact-grid > div:last-child"
+  ];
+  var els = [];
+  groups.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el){
+      if(els.indexOf(el) === -1) els.push(el);
+    });
+  });
+
+  els.forEach(function(el){ el.setAttribute("data-reveal",""); });
+
+  /* stagger siblings so a row of cards arrives in sequence rather than together */
+  document.querySelectorAll(".care, .partner-grid").forEach(function(parent){
+    Array.prototype.forEach.call(parent.children, function(child, i){
+      if(child.hasAttribute("data-reveal")) child.style.transitionDelay = (i * 70) + "ms";
+    });
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      /* add on the way in, remove on the way out, so it replays scrolling back up */
+      if(e.isIntersecting) e.target.classList.add("in");
+      else if(e.boundingClientRect.top > 0) e.target.classList.remove("in");
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

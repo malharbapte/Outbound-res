@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Internal working documents — commercial and strategic, not for a public repo
+*.docx
+*.pptx
+*.pdf

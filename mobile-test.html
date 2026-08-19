@@ -1,0 +1,236 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<title>Outbound — mobile test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ground:#F4F1EA;
+  --ink:#0B0A07;
+  --muted:#7A736A;
+  --hair:rgba(11,10,7,.13);
+  --olive400:#8B9B4D;
+  --olive500:#7E8F3E;
+  --olive600:#6B7A32;
+  --olive700:#54622A;
+  --blue:#284B63;
+  --orange:#EE964B;
+  --rose:#D5ACA9;
+  --rose-ink:#3D2A28;
+  --rose-sub:#6B4A46;
+  --field:#0B0A07;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--ground);color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- control panel ---------- */
+#panel{position:sticky;top:0;z-index:50;background:#111;color:#eee;font-size:12px}
+#panel summary{list-style:none;padding:11px 16px;cursor:pointer;letter-spacing:.14em;font-size:10px;text-transform:uppercase}
+#panel summary::-webkit-details-marker{display:none}
+#panel summary::after{content:"▾";float:right}
+#panel[open] summary::after{content:"▴"}
+.ctrls{padding:0 16px 16px}
+.grp{margin-bottom:13px}
+.grp-l{font-size:9px;letter-spacing:.16em;color:#888;margin-bottom:6px;text-transform:uppercase}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{border:1px solid #444;background:transparent;color:#ddd;padding:7px 12px;font-size:11.5px;font-family:inherit;border-radius:0}
+.opt[aria-pressed="true"]{background:#eee;color:#111;border-color:#eee}
+#ratio{font-size:11px;color:#999;border-top:1px solid #333;padding-top:11px;line-height:1.7}
+#ratio b{color:#eee;font-weight:500}
+.ok{color:#8fd14f}.bad{color:#ff8080}
+
+/* ---------- page ---------- */
+.pg{padding:30px 20px 46px;max-width:640px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.eyeb{font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
+.clr{background:var(--orange);color:#3D2408;font-size:9.5px;letter-spacing:.12em;padding:5px 11px;font-weight:500}
+h1{font-size:29px;line-height:1.12;font-weight:500;letter-spacing:.01em;margin:0 0 9px}
+.price{font-size:19px;font-weight:500;margin-bottom:22px}
+.price span{font-size:9.5px;letter-spacing:.15em;color:var(--muted);margin-left:8px}
+.rule{height:1px;background:var(--hair);margin-bottom:22px}
+.shot{aspect-ratio:16/10;background:var(--field);position:relative;margin-bottom:22px}
+.tag{position:absolute;bottom:0;left:0;background:var(--olive500);color:var(--ink);font-size:9.5px;letter-spacing:.13em;height:27px;display:flex;align-items:center;padding:0 22px 0 12px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+.specs{display:flex;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:14px 0;margin-bottom:14px}
+.sp{flex:1;min-width:0}
+.sp+.sp{border-left:1px solid var(--hair);padding-left:13px}
+.spl{font-size:8.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.spv{font-size:15px;font-weight:500;white-space:nowrap}
+.info{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--blue);margin-bottom:26px}
+.dot{width:8px;height:8px;background:var(--blue);flex:none}
+.quote{background:var(--rose);padding:21px 20px;margin-bottom:28px;position:relative}
+.qt{font-size:14.5px;line-height:1.58;color:var(--rose-ink);margin-bottom:9px}
+.qa{font-size:9.5px;letter-spacing:.14em;color:var(--rose-sub)}
+
+/* rule variant: no fill, rose hairline carries it */
+.quote.rule{background:transparent;border-left:3px solid var(--rose);padding:2px 0 2px 16px;margin-bottom:30px}
+.quote.rule .qt{color:var(--ink)}
+.quote.rule .qa{color:var(--muted)}
+
+/* wedge variant: no fill, small rose slant mark above */
+.quote.mark{background:transparent;padding:0;margin-bottom:30px;border-left:0}
+.quote.mark::before{content:"";display:block;width:44px;height:24px;background:var(--rose);margin-bottom:14px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.quote.mark .qt{color:var(--ink);font-size:16px}
+.quote.mark .qa{color:var(--muted)}
+.acts{display:flex;flex-direction:column;gap:10px}
+.cta{border:1px solid var(--olive600);background:var(--olive600);color:#fff;padding:15px 24px;font-size:14.5px;font-weight:500;letter-spacing:.03em;font-family:inherit;border-radius:0;width:100%}
+.cta:active{background:var(--olive700);border-color:var(--olive700)}
+.gh{border:1px solid rgba(11,10,7,.3);background:transparent;color:var(--ink);padding:15px 24px;font-size:14.5px;font-weight:500;letter-spacing:.03em;font-family:inherit;border-radius:0;width:100%}
+.foot{margin-top:38px;font-size:10px;letter-spacing:.14em;color:var(--muted);border-top:1px solid var(--hair);padding-top:14px}
+
+/* Light rose with white text is a deliberate design choice that sits below the
+   AA threshold. Anyone who has asked their OS for higher contrast gets dark
+   text instead, so the look holds for everyone else. */
+@media (prefers-contrast: more){
+  .quote .qt{color:#3D2A28 !important}
+  .quote .qa{color:#6B4A46 !important}
+}
+</style>
+
+<details id="panel" open>
+  <summary>Test controls</summary>
+  <div class="ctrls">
+
+    <div class="grp">
+      <div class="grp-l">Rose depth</div>
+      <div class="opts" data-set="rose">
+        <button class="opt" data-v="#D5ACA9" aria-pressed="true">Light D5ACA9</button>
+        <button class="opt" data-v="#B38D97" aria-pressed="false">Mid B38D97</button>
+        <button class="opt" data-v="#936B79" aria-pressed="false">Min-pass 936B79</button>
+        <button class="opt" data-v="#8E6673" aria-pressed="false">Deep 8E6673</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="grp-l">Quote text</div>
+      <div class="opts" data-set="qtext">
+        <button class="opt" data-v="dark" aria-pressed="true">Dark</button>
+        <button class="opt" data-v="light" aria-pressed="false">White</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="grp-l">Quote style</div>
+      <div class="opts" data-set="qstyle">
+        <button class="opt" data-v="fill" aria-pressed="true">Filled block</button>
+        <button class="opt" data-v="rule" aria-pressed="false">Rose rule</button>
+        <button class="opt" data-v="mark" aria-pressed="false">Wedge mark</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="grp-l">Ground</div>
+      <div class="opts" data-set="ground">
+        <button class="opt" data-v="#F4F1EA" aria-pressed="true">Bone</button>
+        <button class="opt" data-v="#F7F5F1" aria-pressed="false">Lighter</button>
+        <button class="opt" data-v="#FFFFFF" aria-pressed="false">White</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="grp-l">Clearance badge</div>
+      <div class="opts" data-set="badge">
+        <button class="opt" data-v="on" aria-pressed="true">Show</button>
+        <button class="opt" data-v="off" aria-pressed="false">Hide</button>
+      </div>
+    </div>
+
+    <div id="ratio"></div>
+  </div>
+</details>
+
+<div class="pg">
+  <div class="top">
+    <span class="eyeb">2024 STOCK</span>
+    <span class="clr" id="badge">CLEARANCE</span>
+  </div>
+
+  <h1>Wonderland Amaroo 21ft</h1>
+  <div class="price">$154,999<span>DRIVE AWAY</span></div>
+
+  <div class="rule"></div>
+  <div class="shot"><span class="tag">EXTERIOR — 1 / 9</span></div>
+
+  <div class="specs">
+    <div class="sp"><div class="spl">TARE</div><div class="spv">2 640 kg</div></div>
+    <div class="sp"><div class="spl">ATM</div><div class="spv">3 300 kg</div></div>
+    <div class="sp"><div class="spl">PAYLOAD</div><div class="spv">660 kg</div></div>
+  </div>
+
+  <div class="info"><span class="dot"></span>Check these weights against your vehicle</div>
+
+  <div class="quote" id="quote">
+    <div class="qt">“Two years in and it still feels like the first week. We chose the layout, they told us what it would actually weigh.”</div>
+    <div class="qa">STEPHEN W · AMAROO OWNER</div>
+  </div>
+
+  <div class="acts">
+    <button class="cta">Enquire about this van</button>
+    <button class="gh">Add to watchlist</button>
+  </div>
+
+  <div class="foot">OUTBOUND RVs · MOBILE TEST</div>
+</div>
+
+<script>
+var root = document.documentElement, state = {rose:"#D5ACA9", qtext:"dark", qstyle:"fill", ground:"#F4F1EA", badge:"on"};
+
+function lum(hex){
+  var c = hex.replace("#",""), r = parseInt(c.substr(0,2),16)/255, g = parseInt(c.substr(2,2),16)/255, b = parseInt(c.substr(4,2),16)/255;
+  function f(v){ return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }
+  return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b);
+}
+function ratio(a,b){
+  var l1 = lum(a), l2 = lum(b), hi = Math.max(l1,l2), lo = Math.min(l1,l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+function verdict(r){
+  if (r >= 4.5) return '<span class="ok">passes AA</span>';
+  if (r >= 3)   return '<span class="bad">large text only</span>';
+  return '<span class="bad">fails</span>';
+}
+
+function apply(){
+  root.style.setProperty("--rose", state.rose);
+  root.style.setProperty("--ground", state.ground);
+  var light = state.qtext === "light";
+  root.style.setProperty("--rose-ink", light ? "#FFFFFF" : "#3D2A28");
+  root.style.setProperty("--rose-sub", light ? "rgba(255,255,255,.88)" : "#6B4A46");
+  document.getElementById("badge").style.display = state.badge === "on" ? "" : "none";
+  document.querySelector('meta[name=theme-color]').setAttribute("content", state.ground);
+
+  var q = document.getElementById("quote");
+  q.className = "quote" + (state.qstyle === "fill" ? "" : " " + state.qstyle);
+
+  var filled = state.qstyle === "fill";
+  var qc = filled ? (light ? "#FFFFFF" : "#3D2A28") : "#0B0A07";
+  var qbg = filled ? state.rose : state.ground;
+  var rq = ratio(qc, qbg);
+  var rc = ratio("#6B7A32", "#FFFFFF");
+  var rb = ratio("#284B63", state.ground);
+  document.getElementById("ratio").innerHTML =
+    "Quote text on " + (filled ? "rose" : "ground") + " &nbsp;<b>" + rq.toFixed(2) + ":1</b> &nbsp;" + verdict(rq) + "<br>" +
+    "CTA white on olive &nbsp;<b>" + rc.toFixed(2) + ":1</b> &nbsp;" + verdict(rc) + "<br>" +
+    "Blue info on ground &nbsp;<b>" + rb.toFixed(2) + ":1</b> &nbsp;" + verdict(rb);
+}
+
+document.querySelectorAll(".opts").forEach(function(gr){
+  gr.addEventListener("click", function(e){
+    var btn = e.target.closest(".opt"); if(!btn) return;
+    gr.querySelectorAll(".opt").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    state[gr.dataset.set] = btn.dataset.v;
+    apply();
+  });
+});
+apply();
+</script>
